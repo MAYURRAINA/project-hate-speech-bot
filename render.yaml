@@ -3,6 +3,9 @@ services:
     name: hateguard-ai
     runtime: python
     plan: free
+    envVars:
+    -key: PYTHON_VERSION
+    value: 3.11.11
     buildCommand: python -c "import zipfile; zipfile.ZipFile('source_bundle.zip').extractall('src')" && pip install -r src/requirements.txt
     startCommand: gunicorn --chdir src app:app
     healthCheckPath: /health
